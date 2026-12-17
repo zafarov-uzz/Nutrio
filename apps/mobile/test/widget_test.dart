@@ -2,13 +2,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutrio_app/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('shows daily progress and adds a meal', (tester) async {
-    await tester.pumpWidget(const NutrioApp());
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
+  testWidgets('adds and deletes a meal from the calorie total', (tester) async {
+    await _pumpApp(tester);
     expect(find.text('Bugungi holat'), findsOneWidget);
-    expect(find.text('1030'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
 
     await tester.tap(find.text('Ovqat qo‘shish'));
     await tester.pumpAndSettle();
@@ -23,6 +27,45 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Olma'), findsOneWidget);
-    expect(find.text('1280'), findsOneWidget);
+    expect(find.text('250'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Ovqat yozuvini o‘chirish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Olma'), findsNothing);
+    expect(find.text('0'), findsOneWidget);
+
+    await tester.tap(find.text('Qaytarish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Olma'), findsOneWidget);
+    expect(find.text('250'), findsOneWidget);
   });
+
+  testWidgets('saves profile name and avatar preferences', (tester) async {
+    await _pumpApp(tester);
+    await tester.tap(find.byTooltip('Profil'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Malika');
+    await tester.tap(find.text('Saqlash'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Salom, Malika!'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pumpApp(tester);
+    expect(find.text('Salom, Malika!'), findsOneWidget);
+  });
+
+  testWidgets('offers camera and gallery photo entry points', (tester) async {
+    await _pumpApp(tester);
+
+    expect(find.text('Kamerani ochish'), findsOneWidget);
+    expect(find.text('Galereya'), findsOneWidget);
+  });
+}
+
+Future<void> _pumpApp(WidgetTester tester) async {
+  await tester.pumpWidget(const NutrioApp());
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.pumpAndSettle();
 }

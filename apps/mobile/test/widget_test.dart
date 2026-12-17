@@ -29,7 +29,9 @@ void main() {
     expect(find.text('Olma'), findsOneWidget);
     expect(find.text('250'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Ovqat yozuvini o‘chirish'));
+    final deleteButton = find.byTooltip('Ovqat yozuvini o‘chirish');
+    await tester.ensureVisible(deleteButton);
+    await tester.tap(deleteButton);
     await tester.pumpAndSettle();
     expect(find.text('Olma'), findsNothing);
     expect(find.text('0'), findsOneWidget);

@@ -30,7 +30,11 @@ void main() {
     expect(find.text('250'), findsOneWidget);
 
     final deleteButton = find.byIcon(Icons.delete_outline_rounded);
-    await tester.ensureVisible(deleteButton);
+    await tester.dragUntilVisible(
+      deleteButton,
+      find.byType(ListView),
+      const Offset(0, -250),
+    );
     await tester.tap(deleteButton);
     await tester.pumpAndSettle();
     expect(find.text('Olma'), findsNothing);

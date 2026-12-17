@@ -29,6 +29,7 @@ Install Flutter, then run:
 
 ```sh
 cd apps/mobile
+flutter create --platforms=android,web .
 flutter pub get
 flutter run
 ```

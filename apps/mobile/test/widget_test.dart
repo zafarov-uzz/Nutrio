@@ -14,7 +14,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(0), 'Olma');
     await tester.enterText(find.byType(TextField).at(1), '250');
-    await tester.tap(find.text('Qo‘shish'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Qo‘shish'),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Olma'), findsOneWidget);

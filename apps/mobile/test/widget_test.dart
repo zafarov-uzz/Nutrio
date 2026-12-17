@@ -29,7 +29,7 @@ void main() {
     expect(find.text('Olma'), findsOneWidget);
     expect(find.text('250'), findsOneWidget);
 
-    final deleteButton = find.byTooltip('Ovqat yozuvini o‘chirish');
+    final deleteButton = find.byIcon(Icons.delete_outline_rounded);
     await tester.ensureVisible(deleteButton);
     await tester.tap(deleteButton);
     await tester.pumpAndSettle();

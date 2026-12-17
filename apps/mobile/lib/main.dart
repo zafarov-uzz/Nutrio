@@ -56,78 +56,10 @@ class _NutritionHomePageState extends State<NutritionHomePage> {
   }
 
   Future<void> _addMeal() async {
-    final nameController = TextEditingController();
-    final caloriesController = TextEditingController();
-    String? error;
     final meal = await showDialog<Meal>(
       context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Ovqat qo‘shish'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameController,
-                autofocus: true,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
-                  labelText: 'Taom nomi',
-                  hintText: 'Masalan, tuxum va non',
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: caloriesController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Kaloriya (taxminiy)',
-                  suffixText: 'kkal',
-                ),
-              ),
-              if (error != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  error!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ],
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Bekor qilish'),
-            ),
-            FilledButton(
-              onPressed: () {
-                final name = nameController.text.trim();
-                final calories = int.tryParse(caloriesController.text.trim());
-                if (name.isEmpty || calories == null || calories <= 0) {
-                  setDialogState(
-                    () => error = 'Taom nomi va musbat kaloriya miqdorini kiriting.',
-                  );
-                  return;
-                }
-                final now = TimeOfDay.now();
-                Navigator.pop(
-                  context,
-                  Meal(
-                    name: name,
-                    calories: calories,
-                    time:
-                        '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}',
-                  ),
-                );
-              },
-              child: const Text('Qo‘shish'),
-            ),
-          ],
-        ),
-      ),
+      builder: (_) => const _AddMealDialog(),
     );
-    nameController.dispose();
-    caloriesController.dispose();
 
     if (meal != null && mounted) {
       setState(() => _meals.insert(0, meal));
@@ -223,6 +155,95 @@ class _NutritionHomePageState extends State<NutritionHomePage> {
         icon: const Icon(Icons.add_rounded),
         label: const Text('Ovqat qo‘shish'),
       ),
+    );
+  }
+}
+
+class _AddMealDialog extends StatefulWidget {
+  const _AddMealDialog();
+
+  @override
+  State<_AddMealDialog> createState() => _AddMealDialogState();
+}
+
+class _AddMealDialogState extends State<_AddMealDialog> {
+  final _nameController = TextEditingController();
+  final _caloriesController = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _caloriesController.dispose();
+    super.dispose();
+  }
+
+  void _saveMeal() {
+    final name = _nameController.text.trim();
+    final calories = int.tryParse(_caloriesController.text.trim());
+    if (name.isEmpty || calories == null || calories <= 0) {
+      setState(() {
+        _error = 'Taom nomi va musbat kaloriya miqdorini kiriting.';
+      });
+      return;
+    }
+
+    final now = TimeOfDay.now();
+    Navigator.pop(
+      context,
+      Meal(
+        name: name,
+        calories: calories,
+        time:
+            '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}',
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Ovqat qo‘shish'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _nameController,
+            autofocus: true,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: const InputDecoration(
+              labelText: 'Taom nomi',
+              hintText: 'Masalan, tuxum va non',
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _caloriesController,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: 'Kaloriya (taxminiy)',
+              suffixText: 'kkal',
+            ),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              _error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Bekor qilish'),
+        ),
+        FilledButton(
+          onPressed: _saveMeal,
+          child: const Text('Qo‘shish'),
+        ),
+      ],
     );
   }
 }

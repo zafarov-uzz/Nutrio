@@ -1,1 +1,21 @@
-h
+cd apps/mobile
+flutter pub get
+flutter test
+flutter run
+
+terminalga yozing:
+mkdir -p ~/development
+git clone https://github.com/flutter/flutter.git -b stable --depth 1 ~/development/flutter
+
+sudo apt-get update
+sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev
+
+cd /workspaces/Nutrio/copilot-worktrees/Nutrio/refactored-train/apps/mobile
+flutter pub get
+flutter test
+
+mkdir -p ~/development
+git clone https://github.com/flutter/flutter.git -b stable --depth 1 ~/development/flutter
+echo 'export PATH="$HOME/development/flutter/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+flutter doctor

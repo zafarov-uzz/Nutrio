@@ -252,7 +252,7 @@ class _DailySummaryCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF216D50).withOpacity(0.18),
+            color: const Color(0x2E216D50),
             blurRadius: 22,
             offset: const Offset(0, 10),
           ),
@@ -296,7 +296,7 @@ class _DailySummaryCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 9,
-              backgroundColor: Colors.white.withOpacity(0.22),
+              backgroundColor: const Color(0x38FFFFFF),
               valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFD5F28C)),
             ),
           ),

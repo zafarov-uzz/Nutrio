@@ -34,6 +34,10 @@ flutter pub get
 flutter run
 ```
 
+For an installable Android build, open the repository's **Actions** tab and
+download the `nutrio-android-apk` artifact from a successful **Android app**
+workflow run.
+
 ## Build and test the C++ core
 
 From the repository root, using a C++17 compiler:

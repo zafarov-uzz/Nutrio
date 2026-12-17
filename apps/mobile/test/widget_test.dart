@@ -70,6 +70,10 @@ void main() {
 }
 
 Future<void> _pumpApp(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(800, 1000);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(const NutrioApp());
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 100));

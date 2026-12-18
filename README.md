@@ -38,9 +38,9 @@ flutter pub get
 flutter run
 ```
 
-For an installable Android build, open the repository's **Actions** tab and
-download the `nutrio-android-apk` artifact from a successful **Android app**
-workflow run.
+For an installable Android preview, open the repository's **Actions** tab and
+download the `nutrio-android-preview-apk` artifact from a successful **Android
+app** workflow run. This is a debug build for testing, not a Play Store release.
 
 ## Build and test the C++ core
 

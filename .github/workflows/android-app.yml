@@ -36,12 +36,12 @@ jobs:
       - name: Test Flutter app
         working-directory: apps/mobile
         run: flutter test
-      - name: Build Android APK
+      - name: Build Android preview APK
         working-directory: apps/mobile
-        run: flutter build apk --release
-      - name: Upload APK
+        run: flutter build apk --debug
+      - name: Upload preview APK
         uses: actions/upload-artifact@v4
         with:
-          name: nutrio-android-apk
-          path: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
+          name: nutrio-android-preview-apk
+          path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error

@@ -1,9 +1,11 @@
 # Nutrio
 
-Nutrio is a mobile-first nutrition tracking app focused on clear, evidence-informed
-guidance. The first milestone is a small Flutter app for manually logging meals
-and tracking a daily calorie target. A C++ domain core is kept separate so it
-can later support an API backend.
+Nutrio is a mobile-first nutrition tracking app. The current milestone is a
+small Flutter app for manually logging meals and tracking a daily calorie
+target. A C++ domain core is kept separate so it can later support an API
+backend.
+
+<!-- Add 2-3 screenshots here, e.g. ![Dashboard](docs/dashboard.png) -->
 
 ## Current milestone
 
@@ -13,8 +15,9 @@ can later support an API backend.
   for the current app session and is not uploaded or analyzed.
 - Customize the local profile name, avatar, and avatar color.
 - C++ tracker core for daily goals, meal entries, and remaining calories.
-- No account sign-in, automatic photo recognition, medical advice, or server
-  integration yet.
+
+Not included yet: account sign-in, automatic photo recognition, medical advice,
+and server integration.
 
 Calorie values are estimates, not medical measurements. The app does not infer
 calories from photos; users enter and confirm meal names and estimates. Nutrio
@@ -29,39 +32,41 @@ backend/       C++ nutrition domain core
 
 ## Run the mobile app
 
-Install Flutter, then run:
+Requires Flutter (see `pubspec.yaml` for the supported SDK version).
 
 ```sh
 cd apps/mobile
-flutter create --platforms=android,web .
 flutter pub get
 flutter run
 ```
 
+If the `android/` and `web/` folders are missing, generate them first with
+`flutter create --platforms=android,web .` before `flutter pub get`.
+
 For an installable Android preview, open the repository's **Actions** tab and
-download the `nutrio-android-preview-apk` artifact from a successful **Android
-app** workflow run. This is a debug build for testing, not a Play Store release.
+download the `nutrio-android-preview-apk` artifact from a successful
+**Android app** workflow run. This is a debug build for testing, not a Play
+Store release. Artifacts expire after a while, so re-run the workflow if the
+download is gone.
 
 ## Build and test the C++ core
 
-From the repository root, using a C++17 compiler:
+Requires a C++17 compiler. From the repository root:
 
 ```sh
 g++ -std=c++17 -Wall -Wextra -Werror \
   -Ibackend/include \
   backend/src/nutrition_tracker.cpp backend/tests/tracker_test.cpp \
-  -o /tmp/nutrio-tracker-test
-/tmp/nutrio-tracker-test
+  -o nutrio-tracker-test
+./nutrio-tracker-test
 ```
 
-## Planned milestones
+On Windows, run `.\nutrio-tracker-test.exe` instead.
 
-1. Manual meal logging and daily progress (current).
-2. Save photos locally and let users edit their daily target.
-3. Add photo-assisted food estimates with explicit user review.
-4. Add sourced, general nutrition education and privacy controls.
-5. Evaluate professional consultations and trainer-created plans.
-6. Consider an optional Pro tier after validating the product.
+## Roadmap
 
-Every health-related feature should be transparent about uncertainty, avoid
-diagnosis or prescriptive treatment, and be reviewed against reliable sources.
+<!-- Write your own plans here, e.g. how the C++ core will connect to the app. -->
+
+## License
+
+<!-- Add a LICENSE file and name it here. -->
